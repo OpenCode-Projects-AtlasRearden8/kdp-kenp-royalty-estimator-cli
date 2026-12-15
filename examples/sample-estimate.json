@@ -1,0 +1,269 @@
+{
+  "tool": {
+    "name": "kenp-estimator",
+    "version": "1.0.0"
+  },
+  "currency": "USD",
+  "disclaimer": "Planning estimate only; not financial advice. Amazon sets KENPC and the monthly KENP rate.",
+  "assumptions": {
+    "word_count": 68000,
+    "formatting": {
+      "trim": "5x8",
+      "trim_width_in": 5.0,
+      "trim_height_in": 8.0,
+      "font": "Georgia",
+      "font_width_factor": 0.54,
+      "font_size_pt": 11.0,
+      "line_spacing": 1.15,
+      "margins_in": {
+        "inside": 0.75,
+        "outside": 0.5,
+        "top": 0.75,
+        "bottom": 0.75
+      },
+      "header_footer_allowance_in": 0.3,
+      "fill_ratio": 0.9
+    },
+    "layout_model": {
+      "points_per_inch": 72.0,
+      "base_line_height": 1.2,
+      "average_chars_per_word": 5.8,
+      "usable_width_in": 3.75,
+      "usable_height_in": 6.2,
+      "chars_per_line": 45.45,
+      "lines_per_page": 29.41,
+      "words_per_print_page": 207.42,
+      "baseline_words_per_print_page": 305.1
+    },
+    "kenp_model": {
+      "model": "layout_proxy",
+      "base_words_per_kenp_page": 187.0,
+      "formatting_sensitivity": 0.35,
+      "words_per_kenp_page": 163.37,
+      "words_per_kenp_page_override": null,
+      "page_cap_per_title_per_customer": 3000
+    },
+    "kenp_rate_usd": 0.0045,
+    "royalty_rules": {
+      "low_royalty_rate": 0.35,
+      "high_royalty_rate": 0.7,
+      "high_royalty_price_floor_usd": 2.99,
+      "high_royalty_price_ceiling_usd": 9.99,
+      "delivery_per_mb_usd": 0.15,
+      "file_size_mb": 0.8,
+      "delivery_cost_usd": 0.12
+    },
+    "price_points_usd": [
+      0.99,
+      2.99,
+      4.99,
+      5.99
+    ],
+    "read_through_rates": [
+      0.25,
+      0.5,
+      0.7,
+      1.0
+    ]
+  },
+  "estimate": {
+    "estimated_print_pages": 328,
+    "estimated_kenp_pages": 416,
+    "billable_kenp_pages": 416,
+    "cap_applied": false,
+    "words_per_print_page": 207.42,
+    "words_per_kenp_page": 163.37,
+    "full_read_royalty_usd": 1.872
+  },
+  "price_comparison": [
+    {
+      "list_price_usd": 0.99,
+      "royalty_tier": "35%",
+      "purchase_royalty_usd": 0.3465,
+      "breakeven_read_through": 0.185096,
+      "breakeven_attainable": true,
+      "full_read_ku_minus_purchase_usd": 1.5255
+    },
+    {
+      "list_price_usd": 2.99,
+      "royalty_tier": "70% less delivery",
+      "purchase_royalty_usd": 1.973,
+      "breakeven_read_through": 1.053953,
+      "breakeven_attainable": false,
+      "full_read_ku_minus_purchase_usd": -0.101
+    },
+    {
+      "list_price_usd": 4.99,
+      "royalty_tier": "70% less delivery",
+      "purchase_royalty_usd": 3.373,
+      "breakeven_read_through": 1.801816,
+      "breakeven_attainable": false,
+      "full_read_ku_minus_purchase_usd": -1.501
+    },
+    {
+      "list_price_usd": 5.99,
+      "royalty_tier": "70% less delivery",
+      "purchase_royalty_usd": 4.073,
+      "breakeven_read_through": 2.175748,
+      "breakeven_attainable": false,
+      "full_read_ku_minus_purchase_usd": -2.201
+    }
+  ],
+  "scenarios": [
+    {
+      "list_price_usd": 0.99,
+      "read_through": 0.25,
+      "ku_royalty_usd": 0.468,
+      "purchase_royalty_usd": 0.3465,
+      "ku_minus_purchase_usd": 0.1215,
+      "breakeven_read_through": 0.185096,
+      "breakeven_attainable": true
+    },
+    {
+      "list_price_usd": 0.99,
+      "read_through": 0.5,
+      "ku_royalty_usd": 0.936,
+      "purchase_royalty_usd": 0.3465,
+      "ku_minus_purchase_usd": 0.5895,
+      "breakeven_read_through": 0.185096,
+      "breakeven_attainable": true
+    },
+    {
+      "list_price_usd": 0.99,
+      "read_through": 0.7,
+      "ku_royalty_usd": 1.3104,
+      "purchase_royalty_usd": 0.3465,
+      "ku_minus_purchase_usd": 0.9639,
+      "breakeven_read_through": 0.185096,
+      "breakeven_attainable": true
+    },
+    {
+      "list_price_usd": 0.99,
+      "read_through": 1.0,
+      "ku_royalty_usd": 1.872,
+      "purchase_royalty_usd": 0.3465,
+      "ku_minus_purchase_usd": 1.5255,
+      "breakeven_read_through": 0.185096,
+      "breakeven_attainable": true
+    },
+    {
+      "list_price_usd": 2.99,
+      "read_through": 0.25,
+      "ku_royalty_usd": 0.468,
+      "purchase_royalty_usd": 1.973,
+      "ku_minus_purchase_usd": -1.505,
+      "breakeven_read_through": 1.053953,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 2.99,
+      "read_through": 0.5,
+      "ku_royalty_usd": 0.936,
+      "purchase_royalty_usd": 1.973,
+      "ku_minus_purchase_usd": -1.037,
+      "breakeven_read_through": 1.053953,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 2.99,
+      "read_through": 0.7,
+      "ku_royalty_usd": 1.3104,
+      "purchase_royalty_usd": 1.973,
+      "ku_minus_purchase_usd": -0.6626,
+      "breakeven_read_through": 1.053953,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 2.99,
+      "read_through": 1.0,
+      "ku_royalty_usd": 1.872,
+      "purchase_royalty_usd": 1.973,
+      "ku_minus_purchase_usd": -0.101,
+      "breakeven_read_through": 1.053953,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 4.99,
+      "read_through": 0.25,
+      "ku_royalty_usd": 0.468,
+      "purchase_royalty_usd": 3.373,
+      "ku_minus_purchase_usd": -2.905,
+      "breakeven_read_through": 1.801816,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 4.99,
+      "read_through": 0.5,
+      "ku_royalty_usd": 0.936,
+      "purchase_royalty_usd": 3.373,
+      "ku_minus_purchase_usd": -2.437,
+      "breakeven_read_through": 1.801816,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 4.99,
+      "read_through": 0.7,
+      "ku_royalty_usd": 1.3104,
+      "purchase_royalty_usd": 3.373,
+      "ku_minus_purchase_usd": -2.0626,
+      "breakeven_read_through": 1.801816,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 4.99,
+      "read_through": 1.0,
+      "ku_royalty_usd": 1.872,
+      "purchase_royalty_usd": 3.373,
+      "ku_minus_purchase_usd": -1.501,
+      "breakeven_read_through": 1.801816,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 5.99,
+      "read_through": 0.25,
+      "ku_royalty_usd": 0.468,
+      "purchase_royalty_usd": 4.073,
+      "ku_minus_purchase_usd": -3.605,
+      "breakeven_read_through": 2.175748,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 5.99,
+      "read_through": 0.5,
+      "ku_royalty_usd": 0.936,
+      "purchase_royalty_usd": 4.073,
+      "ku_minus_purchase_usd": -3.137,
+      "breakeven_read_through": 2.175748,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 5.99,
+      "read_through": 0.7,
+      "ku_royalty_usd": 1.3104,
+      "purchase_royalty_usd": 4.073,
+      "ku_minus_purchase_usd": -2.7626,
+      "breakeven_read_through": 2.175748,
+      "breakeven_attainable": false
+    },
+    {
+      "list_price_usd": 5.99,
+      "read_through": 1.0,
+      "ku_royalty_usd": 1.872,
+      "purchase_royalty_usd": 4.073,
+      "ku_minus_purchase_usd": -2.201,
+      "breakeven_read_through": 2.175748,
+      "breakeven_attainable": false
+    }
+  ],
+  "notes": [
+    "KENP rate: $0.0045 per page is the rate used for this run, not a live or guaranteed Amazon rate. KDP calculates the KENP rate monthly after month end; change --rate to test another value.",
+    "Print pages: 328 = ceil(68,000 words / 207.42 words per print page). The layout uses 45.45 characters per line, 29.41 lines per page, and a 90% text-fill allowance after margins and a 0.3 in header/footer allowance.",
+    "KENPC proxy: 187 x (207.42 / 305.1) ^ 0.35 = 163.37 words per KENP page. Amazon assigns the actual KENPC from the ebook file, and print trim size does not directly set it. Treat this layout proxy as a rough planning figure and rerun with --words-per-kenp-page once KDP shows your KENPC.",
+    "Store royalty: 70% for list prices $2.99 to $9.99 inclusive, less $0.15/MB delivery on a 0.8 MB file ($0.12 at this size); 35% outside that band. Royalty amounts are floored at $0.00.",
+    "Delivery inputs: the $0.15/MB rate and 0.8 MB file size are planning inputs; KDP delivery costs and ebook file sizes vary by marketplace and manuscript.",
+    "KENP cap: 416 billable pages is below the 3,000-page per-title, per-customer cap, so no cap reduction is applied.",
+    "KU scenarios: KU royalty = billable KENP x read-through x KENP rate. A 70% read-through is modeled as 70% of a full-read payout; real readers may stop unevenly, and rereads are not modeled.",
+    "Break-even read-through = store royalty / full-read KU royalty. A value above 100% means one full KU read pays less than one store sale at that list price.",
+    "Scope: this is an independent planning estimate, not financial advice, tax advice, or a guarantee of Amazon royalties."
+  ]
+}

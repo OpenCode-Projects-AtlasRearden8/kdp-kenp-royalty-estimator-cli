@@ -209,6 +209,16 @@ def _add_estimate_options(parser: argparse.ArgumentParser) -> None:
             "--words-per-kenp-page)"
         ),
     )
+    parser.add_argument(
+        "--kenp-cap",
+        type=int,
+        default=3000,
+        metavar="N",
+        help=(
+            "maximum billable KENP pages per title per customer for one borrow "
+            "(default: 3000)"
+        ),
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -329,6 +339,7 @@ def _build_config(args: argparse.Namespace) -> EstimateConfig:
         delivery_per_mb=_decimal(args.delivery_per_mb, "delivery per MB"),
         words_per_kenp_page_override=args.words_per_kenp_page,
         formatting_sensitivity=args.formatting_sensitivity,
+        kenp_cap=args.kenp_cap,
     )
     validate_config(config)
     return config

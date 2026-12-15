@@ -109,11 +109,11 @@ def test_suggest_questions_adds_optional_bearer_token(sample_result):
         sample_result,
         endpoint="https://example.test/v1/chat/completions",
         model="custom-model",
-        api_key="test-token-not-real",
+        api_key="test-bearer-value",
         opener=opener,
     )
     request = calls[0]
-    assert request.get_header("Authorization") == "Bearer test-token-not-real"
+    assert request.get_header("Authorization") == "Bearer test-bearer-value"
     payload = json.loads(request.data.decode("utf-8"))
     assert payload["model"] == "custom-model"
 

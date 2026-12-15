@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,14 +8,14 @@ version = "1.0.0"
 description = "Local-first CLI for estimating Kindle Unlimited KENP page-read royalties and comparing price and read-through scenarios."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Asdale Dynamics, LLC" }]
 keywords = ["kindle-unlimited", "kenp", "kdp", "publishing", "royalties", "cli"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -26,6 +26,10 @@ classifiers = [
     "Topic :: Office/Business",
 ]
 dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+dev = ["pytest>=7", "ruff>=0.6", "mypy>=1.10"]
 
 [project.scripts]
 kenp-estimator = "kenp_estimator.cli:main"

@@ -11,5 +11,10 @@ dist/
 .venv/
 venv/
 reports/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
 .idea/
 .vscode/

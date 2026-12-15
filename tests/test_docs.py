@@ -5,7 +5,7 @@ from pathlib import Path
 
 from kenp_estimator.estimator import EstimateConfig, estimate_book
 from kenp_estimator.layout import Formatting
-from kenp_estimator.render import render_json, render_markdown
+from kenp_estimator.render import render_json, render_markdown, render_text
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -23,6 +23,9 @@ def test_readme_has_required_usage_and_credit():
     assert "python3 -m kenp_estimator ask --words 68000" in text
     assert "python3 -m pytest" in text
     assert "Asdale Dynamics, LLC" in text
+    assert "## Who this is for" in text
+    assert "--kenp-cap" in text
+    assert "### Exit codes" in text
     assert "not financial advice" in text.lower()
     assert "[MIT License](LICENSE)" in text
 
@@ -47,6 +50,23 @@ def test_readme_code_fences_are_balanced():
     text = _read(README)
     assert text.count("```") % 2 == 0
     assert text.count("```bash") >= 8
+
+
+def test_readme_quick_estimate_excerpt_matches_current_output():
+    text = _read(README)
+    marker = "The command prints a report like this abridged excerpt:"
+    assert marker in text
+    section = text.split(marker, 1)[1]
+    match = re.search(r"```text\n(.*?)```", section, re.DOTALL)
+    assert match is not None
+    excerpt = match.group(1).rstrip("\n")
+
+    result = estimate_book(
+        EstimateConfig(words=68000, formatting=Formatting(trim="5x8"))
+    )
+    output = render_text(result)
+    for line in excerpt.splitlines():
+        assert line in output, f"README excerpt is stale: {line!r}"
 
 
 def test_license_is_mit_with_exact_copyright_line():

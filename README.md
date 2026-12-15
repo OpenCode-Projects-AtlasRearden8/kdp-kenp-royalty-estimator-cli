@@ -14,6 +14,12 @@ A single words-to-pages rule of thumb cannot answer that. The answer depends on 
 
 This tool keeps the arithmetic small enough to check by hand, writes down every assumption, compares list prices and read-through scenarios side by side, and exports Markdown and JSON for your author notes. The core estimate runs completely offline. An optional `ask` command can send only the numeric estimate to a local Ollama model and ask for plain-English pricing questions to think through.
 
+## Who this is for
+
+- Self-published KDP authors comparing a launch price with a Kindle Unlimited strategy.
+- Small press editors and author-service providers who need a transparent royalty sanity check.
+- Authors who want a local, inspectable estimate before uploading a manuscript or trusting a calculator whose assumptions are hidden.
+
 ## What it does
 
 - Estimates print-style pages and a Kindle Edition Normalized Page Count (KENPC) from word count, trim size, font, font size, line spacing, and margins.
@@ -95,7 +101,7 @@ List price  Store royalty tier  Store royalty  Breakeven RT  Full KU minus store
      $5.99   70% less delivery          $4.07        217.6%               -$2.20
 ```
 
-The full text report continues with the price-by-read-through scenario grid and an "Assumptions and limits" section.
+`RT` means read-through. A positive "Full KU minus store" value means one full KU read pays more than one store sale at that list price; a negative value means the store sale pays more. The full text report continues with the price-by-read-through scenario grid and an "Assumptions and limits" section.
 
 ### Compare prices and read-through scenarios, then export both formats
 
@@ -165,6 +171,14 @@ To use another OpenAI-compatible endpoint, pass `--endpoint` and `--model`. If t
 python3 -m kenp_estimator estimate --help
 python3 -m kenp_estimator ask --help
 ```
+
+### Exit codes
+
+| Code | Meaning |
+| ---: | --- |
+| `0` | Success. |
+| `1` | `ask` could not reach or read the model endpoint, or an export could not be written. The estimate is still printed when possible. |
+| `2` | Invalid command-line input or configuration. |
 
 ### Run the tests
 
@@ -278,12 +292,12 @@ $4.99 -> 4.99 x 0.70 - 0.80 x 0.15 = $3.3730
 ### 4. KU payout and the KENP cap
 
 ```text
-billable KENP per borrow = min(estimated KENPC, 3,000)
+billable KENP per borrow = min(estimated KENPC, KENP cap)
 full-read KU royalty      = billable KENP x KENP rate
 KU royalty at read-through r = billable KENP x r x KENP rate
 ```
 
-The 3,000-page cap is Amazon's limit on payable pages per title per customer. It is a configurable field in the Python API and defaults to 3,000 in the CLI. If the estimated KENPC is above the cap, the report says the cap applied. The 68,000-word example is below the cap, so all 416 estimated pages are billable.
+The 3,000-page cap is Amazon's limit on payable pages per title per customer. Set a different cap with `--kenp-cap` if your assumptions call for one; the default is 3,000. The Python API exposes the same setting. If the estimated KENPC is above the cap, the report says the cap applied. The 68,000-word example is below the cap, so all 416 estimated pages are billable.
 
 Read-through is modeled as a percentage of a full-read payout. Real readers stop at different points and may skip around; rereads are not modeled. The scenario grid is a set of "what if" cases, not a prediction.
 
@@ -306,7 +320,7 @@ At the defaults, a `$0.99` sale pays `$0.3465` and a full KU read pays `$1.872`,
 | Delivery deduction | `$0.15` per MB | `--delivery-per-mb` |
 | Low / high store royalty | `35%` / `70%` | Python API only |
 | High-royalty price band | `$2.99` to `$9.99` inclusive | Python API only |
-| KENP cap per title per customer | `3,000` pages | Python API only |
+| KENP cap per title per customer | `3,000` pages | `--kenp-cap` |
 | Base words per KENP page | `187` | `--words-per-kenp-page` overrides directly |
 | Formatting sensitivity | `0.35` | `--formatting-sensitivity` |
 | Header/footer allowance, fill ratio | `0.30` in, `0.90` | Python API only |
@@ -337,7 +351,7 @@ Money values in JSON are rounded to six decimal places; text and Markdown displa
 - `estimate` makes no network calls.
 - `ask` contacts only the endpoint you configure. The default endpoint is on `localhost`.
 - The model prompt contains numeric estimate details and assumptions, not manuscript text or file contents. If you point `--endpoint` at a remote service, those numeric details are sent to that service.
-- API keys are optional. When you pass `--api-key-env`, the token is read from that environment variable and used only as a Bearer header for that request. It is not written to disk, printed, or included in reports.
+- API keys are optional. When you pass `--api-key-env`, the token is read from that environment variable and used only as a Bearer header for that request. It is not written to disk, printed, or included in reports. Never commit API keys, and prefer an HTTPS endpoint for any non-local service.
 - Reports contain only the inputs and results shown in the sample. No analytics, telemetry, accounts, or update checks are included.
 
 ## Limits and not financial advice
@@ -350,7 +364,7 @@ Keep these limits in mind:
 - Estimated KENPC is a heuristic. Amazon assigns the real KENPC from the ebook file, and the result can differ from the layout proxy. Use `--words-per-kenp-page` once you have real data.
 - Estimated print pages do not read your actual manuscript file. They do not account for images, tables, blank pages, front matter, or unusual chapter layouts.
 - The tool does not forecast borrows, sales, reviews, ad spend, taxes, or author revenue. It shows per-borrow and per-sale comparisons at the assumptions you supply.
-- Store royalty rules, delivery costs, price bands, and caps are modeled on commonly cited US KDP terms and can change. The defaults are configurable in the Python API and through several CLI flags, but this release does not model other marketplaces, currencies, or VAT.
+- Store royalty rules, delivery costs, price bands, and caps are modeled on commonly cited US KDP terms and can change. The defaults are configurable in the Python API and through several CLI flags, but this release does not apply automatic marketplace-specific rates, currency conversion, VAT, or other marketplaces.
 - The optional model questions are brainstorming prompts. A language model can be wrong, and its reply is not checked by this tool.
 
 ## Project layout
@@ -380,20 +394,29 @@ STATUS.md         build summary, verification results, and known gaps
 
 ## Development
 
-Run the test suite and linter from the project root:
+Install the optional development tools in a local virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e ".[dev]"
+```
+
+Then run the test suite, linter, and type checker from the project root:
 
 ```bash
 python3 -m pytest
 ruff check .
+mypy kenp_estimator --ignore-missing-imports
 ```
 
-`ruff` is optional and only used for development; it is not a runtime dependency. Tests cover the layout model, royalty math, scenario generation, formatting of all three outputs, CLI validation and exports, and the optional model client with a mocked HTTP opener. The suite uses `tmp_path` for exports, never writes outside temporary directories, and does not require Ollama or network access.
+`pytest`, `ruff`, and `mypy` are development-only dependencies; the installed CLI still has no third-party runtime dependencies. Tests cover the layout model, royalty math, scenario generation, formatting of all three outputs, CLI validation and exports, documentation consistency, and the optional model client with a mocked HTTP opener. Export tests use `tmp_path` and do not write into the project tree. The suite does not require Ollama or network access.
 
 If you change the example inputs, regenerate the two files in `examples/` with the export command shown under [Usage](#usage) and update any quoted numbers in this README.
 
 ## Credit and license
 
-Created and maintained by **Asdale Dynamics, LLC**.
+Created and maintained by **Asdale Dynamics, LLC**, which focuses on beginner-friendly AI education, practical books and guides, and local-first tools for authors and small businesses.
 
 Copyright (c) 2026 Asdale Dynamics, LLC.
 

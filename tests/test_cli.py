@@ -169,6 +169,33 @@ def test_cli_formatting_and_override_flags_are_wired(tmp_path, capsys):
     assert report["estimate"]["full_read_royalty_usd"] == 1.53
 
 
+def test_cli_custom_kenp_cap(tmp_path, capsys):
+    json_path = tmp_path / "cap.json"
+    code = main(
+        [
+            "estimate",
+            "--words",
+            "68000",
+            "--trim",
+            "5x8",
+            "--kenp-cap",
+            "100",
+            "--json",
+            str(json_path),
+        ]
+    )
+    assert code == 0
+    captured = capsys.readouterr()
+    assert "cap 100 per title per customer; cap applied" in captured.out
+
+    report = json.loads(json_path.read_text(encoding="utf-8"))
+    assert report["assumptions"]["kenp_model"]["page_cap_per_title_per_customer"] == 100
+    assert report["estimate"]["estimated_kenp_pages"] == 416
+    assert report["estimate"]["billable_kenp_pages"] == 100
+    assert report["estimate"]["cap_applied"] is True
+    assert report["estimate"]["full_read_royalty_usd"] == 0.45
+
+
 @pytest.mark.parametrize(
     "extra",
     [
@@ -192,6 +219,7 @@ def test_cli_formatting_and_override_flags_are_wired(tmp_path, capsys):
         ["--delivery-per-mb=-0.1"],
         ["--words-per-kenp-page", "0"],
         ["--formatting-sensitivity", "1.5"],
+        ["--kenp-cap", "0"],
     ],
 )
 def test_invalid_cli_values_return_config_error(extra, capsys):
@@ -339,7 +367,7 @@ def test_ask_cli_uses_ollama_defaults(monkeypatch, capsys):
 
 
 def test_ask_cli_reads_api_key_from_named_environment_variable(monkeypatch, capsys):
-    token = "test-token-not-real-secret"
+    token = "test-bearer-fixture"
     monkeypatch.setenv("KENP_TEST_API_TOKEN", token)
     captured_api_keys = []
 
@@ -450,6 +478,7 @@ def test_estimate_help_lists_export_flags(capsys):
     assert "--markdown" in out
     assert "--json" in out
     assert "--words-per-kenp-page" in out
+    assert "--kenp-cap" in out
     assert "an illustrative planning value, not a live Amazon rate" in flattened
 
 
